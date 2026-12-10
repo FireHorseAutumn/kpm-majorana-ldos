@@ -1,9 +1,12 @@
 # kpm-majorana-ldos
 
-Edge local density of states and the zero-mode peak of a Kitaev chain —
-and later, optionally, a small 2D topological BdG island — computed with
-the Kernel Polynomial Method, validated against exact diagonalization
-and against the analytic end-mode signature.
+Edge local density of states and the zero-mode peak of a Kitaev chain,
+plus a small 2D chiral p-wave BdG island, computed with the Kernel
+Polynomial Method. The chain rungs are validated against exact
+diagonalization and the analytic end-mode signature. The 2D rung is green:
+its physics and KPM/oracle gates pass, and a separately pre-committed exact
+cosine-polynomial quadrature follow-up closed the original grid failure
+without moving the 1e-8 bound. Full CTest passes 6/6.
 
 Boundary, stated once: mean-field BdG with imposed pairing, like every
 Kitaev-chain numerics exercise. No braiding, no fusion rules, no
@@ -23,6 +26,44 @@ exports nothing, so the CSR surface stays layout-identical and local —
 the integration decision is deferred, not made (DESIGN.md section 6).
 
 ## Status
+
+R5 is **green** (2026-12-09). The host-only `island.hpp` builds the open
+12 by 12 chiral p-wave island in an exact real representation, and
+`test_r5.cpp` independently diagonalizes the complex 288 by 288 matrix.
+At t = 1, delta = 0.45, the topological control is mu = 2 and the trivial
+control is mu = 6. The island has six exact in-window states with minimum
+perimeter weight 0.865545. Raw ED edge/bulk weights are 9.216361e-2 /
+7.885963e-4 (ratio 116.870460); KPM gives 7.792794409029e-2 /
+6.792169676313e-4 (ratio 114.732034). The trivial island has no exact
+in-window state and every KPM row passes its exact leakage ceiling. All
+moment, window, and reproducibility gates remain green.
+
+The original n_grid = 4096 whole-cell midpoint quadrature failed at
+9.536e-4 against 1e-8; the unchanged-grid exact-cell-overlap diagnostic
+still failed at 2.527e-5 and was reverted. Those negative measurements are
+preserved in [`DESIGN.md`](DESIGN.md) section 9.6.
+
+The follow-up pre-declared in section 9.7 analytically integrates the degree-2047 cosine
+polynomial recovered only from the LDOS samples. Independent degree-
+exactness pins at M = 8 and M = 17 print zero error against their 1e-12
+bounds. Fresh primary/final grid 4097 and confirmation grid 6144 both pass
+**every Nambu row and electron-plus-hole site** at the unchanged 1e-8 bound:
+
+- Topological worst row/site errors: 2.583e-16 / 5.143e-16 at 4097 and
+  4.302e-16 / 8.327e-16 at 6144; cross-grid row difference 4.580e-16.
+- Trivial worst row/site errors: 1.768e-16 / 3.535e-16 at 4097 and
+  1.775e-16 / 3.542e-16 at 6144; cross-grid row difference 8.237e-19.
+- The predeclared cross-grid bound is 1e-10. No prediction failed, no third
+  grid was tried, and no model or acceptance bound moved.
+
+The follow-up was budgeted at 167788544 LDOS recurrence evaluations and the
+same order of long-double transform products, with one grid stored at a time.
+The first green full standard CTest passed **6/6** in 23.75 s; after the
+final comment/documentation update, the delivered tree rebuilt and passed
+**6/6 again in 23.64 s**, with R5 at 1.92 s. These are correctness elapsed
+times, not performance claims. No GPU work or performance benchmark was
+performed. The complete derivation, protocol, and measured tables are in
+[`DESIGN.md`](DESIGN.md) sections 9.6-9.7.
 
 R4 done (2026-11-05). The transition sweep at L = 256, t = delta = 1,
 mu across 2t (coarse 0.0:0.1:3.0 plus a fine bracket 1.82:0.02:2.18,
