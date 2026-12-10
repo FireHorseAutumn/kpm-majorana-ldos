@@ -22,6 +22,14 @@ The same calculation sees the bulk gap closing, with its maximum signature at `m
 
 An initial transition sweep failed the originally stated crossover half-width because an end-weight expectation was wrong by a factor of two. The expectation was derived again and corrected; no oracle-comparison tolerance was moved. The full calculations and all intermediate checks are in [DESIGN.md](DESIGN.md).
 
+## Two-dimensional chiral p-wave island
+
+R5 extends the calculation to an open `12 x 12` chiral p-wave BdG island. An exact real representation feeds the same KPM recurrence, while an independently assembled complex matrix provides the exact-diagonalization oracle.
+
+At `t=1`, `delta=0.45`, and `mu=2`, six exact in-window states each carry at least `0.865545` of their weight on the perimeter. The KPM edge/bulk window-weight ratio is `114.732034`. The trivial control at `mu=6` has no exact in-window state, and every KPM row passes its exact kernel-leakage ceiling.
+
+Window integration uses the exact cosine polynomial recovered from the LDOS samples. Independent degree-exactness pins pass, as do fresh 4,097- and 6,144-point grids at the unchanged `1e-8` row and site bounds. The original fixed-grid midpoint failure and the predeclared follow-up are recorded in [DESIGN.md](DESIGN.md).
+
 ## Build and test
 
 This is a host-only C++20 project requiring CMake and Eigen3.
@@ -32,10 +40,10 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-CTest has four targets covering the chain and exact reference, local moments, the zero-mode reconstruction, and the transition sweep. Public headers are under `include/majorana/`.
+CTest has six targets covering the chain and exact reference, local moments, the zero-mode reconstruction, the transition sweep, the chiral island, and the scaffold contracts. Public headers are under `include/majorana/`.
 
 ## Scope
 
-The Hamiltonian is mean-field Bogoliubov-de Gennes with imposed pairing on an open chain. This is a spectral calculation, not a self-consistent superconductivity calculation or a topological-computing demonstration. There is no braiding, fusion-rule, or Majorana-operator-algebra implementation.
+The Hamiltonians are mean-field Bogoliubov-de Gennes models with imposed pairing and open boundaries. These are spectral calculations, not self-consistent superconductivity calculations or topological-computing demonstrations. There is no braiding, fusion-rule, or Majorana-operator-algebra implementation.
 
-[DESIGN.md](DESIGN.md) contains the Nambu conventions, exact references, resolution budget, complete gate values, and the recorded failure and correction.
+[DESIGN.md](DESIGN.md) contains the Nambu conventions, exact references, resolution budgets, complete gate values, and the recorded failures and corrections.

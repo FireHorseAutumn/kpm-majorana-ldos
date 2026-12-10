@@ -43,3 +43,8 @@ add_executable(test_r4 tests/test_r4.cpp)
 target_link_libraries(test_r4 PRIVATE majorana)
 target_compile_options(test_r4 PRIVATE -Wall -Wextra)
 add_test(NAME r4 COMMAND test_r4)
+
+add_executable(test_r5 tests/test_r5.cpp)
+target_link_libraries(test_r5 PRIVATE majorana)
+target_compile_options(test_r5 PRIVATE -Wall -Wextra)
+add_test(NAME r5 COMMAND test_r5)
